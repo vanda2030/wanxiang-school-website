@@ -112,7 +112,7 @@ function doGet(e) {
     return a.evaluate().setTitle('គ្រប់គ្រងគេហទំព័រ')
       .addMetaTag('viewport', 'width=device-width, initial-scale=1');
   }
-  const t = HtmlService.createTemplateFromFile('Index');
+  const t = HtmlService.createTemplateFromFile('Home');
   // ដាក់ទិន្នន័យចូលក្នុងទំព័រផ្ទាល់ ដើម្បីបង្ហាញភ្លាមៗ មិនបាច់រង់ចាំហៅម៉ាស៊ីនមេ
   t.dataJson = JSON.stringify(getSite()).replace(/</g, '\\u003c');
   t.adminUrl = url;
