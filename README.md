@@ -2,7 +2,7 @@
 
 គេហទំព័រសាលា សរសេរដោយ Google Apps Script។
 
-🔗 គេហទំព័រ៖ https://script.google.com/macros/s/AKfycbykChQRj-antlLKU9icKY89GE2PYUVWxk4vn67sbTq2rUeZcasc7yoTI1jhf4TfQYZO/exec
+🔗 គេហទំព័រ៖ https://script.google.com/macros/s/AKfycbxqAujFCCTckjatAd-7_dnHV55FeKXkRKOJ2UGk6XVaK5qP1bgmyNKjn8zgq8AZQ25O/exec
 
 ## ឯកសារ
 
@@ -12,7 +12,7 @@
 | `Home.html` | ទំព័រសាធារណៈ (ក្នុង Apps Script ត្រូវដាក់ឈ្មោះ `Home`) |
 | `Admin.html` | ផ្ទាំងគ្រប់គ្រង |
 | `appsscript.json` | Manifest របស់ Apps Script |
-| `index.html` | ទំព័រ redirect សម្រាប់ GitHub Pages ទៅ Apps Script |
+| `index.html` | ទំព័រសាធារណៈសម្រាប់ GitHub Pages (ដំណើរការខ្លួនឯង ទាញទិន្នន័យពី Apps Script API) |
 | `logo.jpeg` | ឡូហ្គោសាលា |
 
 ## របៀបដាក់ឱ្យដំណើរការ

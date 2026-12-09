@@ -106,6 +106,11 @@ const SAMPLE_EVENTS = [
 
 function doGet(e) {
   const url = ScriptApp.getService().getUrl();
+  // API សម្រាប់ GitHub Pages: ?api=site → ទិន្នន័យ JSON
+  if (e && e.parameter && e.parameter.api === 'site') {
+    return ContentService.createTextOutput(JSON.stringify(getSite()))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
   if (e && e.parameter && e.parameter.admin) {
     const a = HtmlService.createTemplateFromFile('Admin');
     a.baseUrl = url;
@@ -120,6 +125,16 @@ function doGet(e) {
   return t.evaluate()
     .setTitle(SCHOOL.name)
     .addMetaTag('viewport', 'width=device-width, initial-scale=1');
+}
+
+// ទទួលទម្រង់ចុះឈ្មោះពី GitHub Pages (fetch POST)
+function doPost(e) {
+  let out = { ok: false, error: 'សំណើមិនត្រឹមត្រូវ' };
+  try {
+    const b = JSON.parse(e.postData.contents);
+    if (b && b.action === 'inquiry') out = submitInquiry(b.data || {});
+  } catch (err) {}
+  return ContentService.createTextOutput(JSON.stringify(out)).setMimeType(ContentService.MimeType.JSON);
 }
 
 // ទិន្នន័យសាធារណៈ = លំនាំដើមក្នុងកូដ (SCHOOL) + អ្វីដែលអ្នកគ្រប់គ្រងបានកែក្នុងគេហទំព័រ
