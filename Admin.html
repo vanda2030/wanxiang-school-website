@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#101E4A;--blue:#2748D6;--violet:#7B5CFF;--gold:#FFC53D;--bg:#F3F5FB;--white:#fff;--ink:#18213A;--muted:#5B6683;--line:#E1E6F2;--red:#D64545;--green:#128A6E}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Kantumruy Pro','Noto Sans Khmer',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;font-size:15px}
+[hidden]{display:none!important}
+.center{min-height:100vh;display:grid;place-items:center;padding:20px;text-align:center}
+.card{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:26px;box-shadow:0 10px 30px -14px rgba(16,30,74,.3)}
+.btn{border:0;border-radius:10px;padding:10px 18px;font:inherit;font-weight:600;cursor:pointer;background:linear-gradient(135deg,var(--blue),var(--violet));color:#fff;text-decoration:none;display:inline-block;transition:filter .2s,transform .2s}
+.btn:hover{filter:brightness(1.1)}.btn:disabled{opacity:.55;cursor:wait}
+.btn.ghost{background:var(--white);color:var(--navy);border:1.5px solid var(--line)}
+.btn.del{color:var(--red)}.btn.sm{padding:5px 11px;font-size:13px}
+input,textarea,select{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--white);font:inherit;color:var(--ink)}
+input:focus,textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px rgba(39,72,214,.14)}
+/* ===== Dashboard ===== */
+:root{--sh:0 1px 2px rgba(16,30,74,.05),0 8px 24px -14px rgba(16,30,74,.18);--soft:#F7F9FE;--blue-soft:#EEF2FF}
+body{background:linear-gradient(180deg,#EEF1FA 0,var(--bg) 240px)}
+.top{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0 24px;height:60px;background:linear-gradient(135deg,var(--navy),#1B2E6B);color:#fff;box-shadow:0 6px 20px -10px rgba(16,30,74,.6)}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:17px}
+.brand i{font-style:normal;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:rgba(255,255,255,.14);font-size:18px}
+.top .btn.ghost{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.22)}
+.top .btn.ghost:hover{background:rgba(255,255,255,.22);filter:none}
+/* ប៊ូតុងពណ៌ក្នុងរបារខាងលើ */
+.top .btn{font-weight:700;border-radius:10px;padding:8px 16px;transition:transform .15s,box-shadow .15s,filter .15s}
+.top .btn:hover{transform:translateY(-1px)}
+.top #logout{background:linear-gradient(135deg,#FF6B6B,#E5484D);color:#fff;border:0;box-shadow:0 8px 18px -8px rgba(229,72,77,.9)}
+.top #logout:hover{background:linear-gradient(135deg,#FF7C7C,#EF5459);filter:none}
+.top a.btn{background:linear-gradient(135deg,#FFD25E,#FFB020);color:#101E4A;border:0;box-shadow:0 8px 18px -8px rgba(255,176,32,.95)}
+.top a.btn:hover{background:linear-gradient(135deg,#FFDB7A,#FFBB3D);filter:none}
+.layout{display:grid;grid-template-columns:268px minmax(0,1fr);gap:24px;max-width:1200px;margin:24px auto 120px;padding:0 20px;align-items:start}
+#tabs{position:sticky;top:84px;display:flex;flex-direction:column;gap:2px;background:var(--white);border:1px solid var(--line);border-radius:18px;padding:10px;box-shadow:var(--sh);max-height:calc(100vh - 190px);overflow:auto}
+#tabs button{position:relative;display:flex;gap:12px;align-items:center;text-align:left;border:0;background:transparent;padding:9px 12px;border-radius:12px;font:inherit;font-weight:500;color:var(--muted);cursor:pointer;transition:background .15s,color .15s}
+#tabs button .ti{flex:none;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:var(--soft);font-size:16px;transition:background .15s}
+#tabs button:hover{background:var(--soft);color:var(--ink)}
+#tabs button.on{background:var(--blue-soft);color:var(--blue);font-weight:600}
+#tabs button.on .ti{background:var(--white);box-shadow:0 2px 8px rgba(39,72,214,.18)}
+#tabs button.on::before{content:"";position:absolute;left:-10px;top:10px;bottom:10px;width:4px;border-radius:0 4px 4px 0;background:linear-gradient(var(--blue),var(--violet))}
+.ph{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+.ph .pi{flex:none;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:26px;background:var(--white);border:1px solid var(--line);box-shadow:var(--sh)}
+.ph h2{margin:0;color:var(--navy);font-size:22px;line-height:1.35}
+.ph .hint{margin:2px 0 0;color:var(--muted);font-size:14px}
+.sec{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:24px 26px 10px;box-shadow:var(--sh)}
+.f{display:block;margin-bottom:18px}
+.lb{display:block;font-weight:600;font-size:14px;margin-bottom:6px;color:var(--navy)}
+small{display:block;color:var(--muted);margin-top:5px;font-size:12.5px}
+input,textarea,select{background:var(--soft);border:1.5px solid var(--line);border-radius:12px;padding:11px 14px;transition:border-color .15s,background .15s,box-shadow .15s}
+input::placeholder,textarea::placeholder{color:#9AA3BC}
+input:hover,textarea:hover{border-color:#CBD3E8}
+input:focus,textarea:focus{background:var(--white)}
+textarea{resize:vertical;min-height:96px}
+.grp{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:20px 20px 4px;margin-bottom:18px}
+.sec>.grp:last-child{margin-bottom:18px}
+.list{margin-bottom:24px}
+.lh{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--navy);margin-bottom:12px;font-size:15px}
+.lh::after{content:"";flex:1;height:1px;background:var(--line)}
+.row{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:14px 18px 2px;margin-bottom:12px}
+.row input,.row textarea{background:var(--white)}
+.rh{display:flex;gap:6px;align-items:center;margin-bottom:12px;padding-bottom:10px;border-bottom:1px dashed var(--line)}
+.rh b{flex:1;color:var(--blue);font-size:13px}
+.sr{display:flex;gap:8px;margin-bottom:8px}
+.sec .btn.ghost{background:var(--white)}
+.sec .btn.ghost:hover{border-color:var(--blue);color:var(--blue);filter:none}
+.btn.del:hover{border-color:var(--red)!important;color:var(--red)!important;background:#FFF5F5!important}
+.btn.sm{padding:6px 12px;font-size:13px;border-radius:9px}
+.list>.btn{margin-top:2px}
+.img .prev{margin:8px 0}.img img{max-width:200px;max-height:130px;border-radius:12px;border:1px solid var(--line);display:block;box-shadow:var(--sh)}
+.img .ctl{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 4px}
+.img input[type=text]{margin-top:2px}
+.savebar{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:30;width:min(1160px,calc(100% - 32px));display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px 12px 22px;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 40px -16px rgba(16,30,74,.4)}
+#state{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:14px}
+#state::before{content:"";width:9px;height:9px;border-radius:50%;background:#B8C0D6;flex:none}
+#state.dirty{color:#B7791F;font-weight:600}#state.dirty::before{background:#F5A524;box-shadow:0 0 0 4px rgba(245,165,36,.2)}
+#state.ok{color:var(--green);font-weight:600}#state.ok::before{background:var(--green)}
+#state.err{color:var(--red);font-weight:600}#state.err::before{background:var(--red)}
+#save{padding:11px 22px;border-radius:12px;box-shadow:0 12px 22px -12px rgba(39,72,214,.8)}
+.err{color:var(--red)}
+@media(max-width:860px){
+  .layout{grid-template-columns:1fr;gap:14px;margin-top:14px}
+  #tabs{position:sticky;top:60px;z-index:15;flex-direction:row;overflow-x:auto;padding:8px;border-radius:14px;max-height:none;scrollbar-width:none}
+  #tabs button{white-space:nowrap;padding:7px 12px 7px 8px}
+  #tabs button.on::before{display:none}
+  .sec{padding:18px 16px 6px}
+  .top{padding:0 14px}.top .btn{padding:7px 12px;font-size:13px}.brand span{display:none}
+  .ph .pi{width:44px;height:44px;font-size:22px}.ph h2{font-size:19px}
+}
+.rem{display:flex;align-items:center;gap:8px;margin:12px 0 0;color:var(--muted);font-size:14px;cursor:pointer}
+.rem input{width:18px;height:18px;margin:0;accent-color:var(--blue)}
+
+/* ===== Login ===== */
+#login{background:radial-gradient(1000px 500px at 10% -10%,rgba(123,92,255,.16),transparent 60%),radial-gradient(900px 500px at 110% 110%,rgba(39,72,214,.14),transparent 60%),var(--bg)}
+.lcard{width:min(400px,100%);text-align:center;padding:34px 30px 28px;border-radius:22px;box-shadow:0 30px 60px -28px rgba(16,30,74,.45),0 6px 16px -8px rgba(16,30,74,.12)}
+.lico{width:64px;height:64px;margin:0 auto 14px;border-radius:20px;display:grid;place-items:center;font-size:30px;background:linear-gradient(135deg,var(--blue),var(--violet));box-shadow:0 14px 26px -12px rgba(39,72,214,.7)}
+.lcard h2{margin:0 0 4px;color:var(--navy);font-size:22px}
+.lcard .sub{margin:0 0 22px;color:var(--muted);font-size:14px}
+.pwbox{position:relative;text-align:left}
+.pwbox input{padding:13px 48px 13px 14px;font-size:16px;border-radius:12px}
+.pwbox input::-ms-reveal{display:none}
+.eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:38px;height:38px;border:0;background:transparent;border-radius:10px;cursor:pointer;font-size:18px;color:var(--muted)}
+.eye:hover{background:var(--bg)}
+.lcard .rem{justify-content:flex-start;margin:14px 2px 0;text-align:left}
+.lcard .err{min-height:22px;margin:10px 0 6px;font-size:14px;font-weight:500}
+.lbtn{width:100%;padding:13px 18px;font-size:16px;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 12px 22px -12px rgba(39,72,214,.8)}
+.lbtn:active{transform:translateY(1px)}
+.spin{width:18px;height:18px;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:sp .7s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.shake{animation:shk .35s}
+@keyframes shk{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.lnote{margin:14px 0 0;font-size:12.5px;color:var(--muted)}
+#boot{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:var(--bg);color:var(--muted);gap:12px;align-content:center;justify-items:center}
+#boot .spin{border-color:rgba(39,72,214,.2);border-top-color:var(--blue);width:30px;height:30px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}#tabs{position:static;flex-direction:row;overflow-x:auto}#tabs button{white-space:nowrap}}
+/* ===== Responsive: ទូរស័ព្ទ · Tablet · Laptop · Desktop ធំ ===== */
+html{-webkit-text-size-adjust:100%}
+body{overflow-x:hidden}
+img{max-width:100%}
+.center{min-height:100vh;min-height:100dvh}
+.top{padding-left:max(24px,env(safe-area-inset-left));padding-right:max(24px,env(safe-area-inset-right))}
+.top>span{display:flex;gap:8px;align-items:center}
+.savebar{bottom:max(18px,env(safe-area-inset-bottom))}
+.btn,#tabs button,.eye{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+
+@media(min-width:1500px){
+  .layout{max-width:1360px;grid-template-columns:292px minmax(0,1fr)}
+  .savebar{width:min(1320px,calc(100% - 32px))}
+  body{font-size:16px}
+}
+@media(max-width:1100px){
+  .layout{grid-template-columns:230px minmax(0,1fr);gap:18px}
+}
+@media(max-width:860px){
+  .layout{margin-bottom:110px;padding:0 14px}
+  .top{height:56px}
+  #tabs{top:56px;margin:0 -14px;border-radius:0;border-left:0;border-right:0;box-shadow:0 6px 16px -12px rgba(16,30,74,.35);scroll-snap-type:x proximity}
+  #tabs button{scroll-snap-align:start;flex:none}
+  #tabs button .ti{width:28px;height:28px;font-size:15px}
+  .savebar{width:calc(100% - 20px);padding:10px 10px 10px 16px;border-radius:16px}
+  input,textarea,select{font-size:16px}   /* ការពារ iOS zoom ពេលចុចប្រអប់ */
+}
+@media(max-width:560px){
+  body{font-size:14.5px}
+  .top{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
+  .top>span{gap:6px}
+  .top .btn{padding:8px 12px;font-size:13px}
+  .layout{padding:0 10px;margin-top:10px}
+  #tabs{margin:0 -10px}
+  .ph{gap:12px;margin-bottom:14px}
+  .ph .pi{width:42px;height:42px;font-size:21px;border-radius:13px}
+  .ph h2{font-size:18px}.ph .hint{font-size:13px}
+  .sec{padding:16px 14px 4px;border-radius:16px}
+  .grp{padding:14px 12px 2px;border-radius:14px}
+  .row{padding:12px 12px 2px;border-radius:14px}
+  .rh{flex-wrap:wrap}
+  .btn.sm{padding:8px 13px}                 /* ប៊ូតុងធំល្មមចុចដោយម្រាមដៃ */
+  .sr{flex-direction:column}.sr .btn{align-self:flex-end}
+  .img img{max-width:100%;max-height:180px}
+  .img .ctl .btn{flex:1;text-align:center}
+  .list>.btn{width:100%;text-align:center;padding:11px}
+  /* របាររក្សាទុក: ឈរជួរបញ្ឈរបើអេក្រង់តូចណាស់ */
+  .savebar{left:0;right:0;transform:none;width:auto;margin:0 10px;bottom:max(10px,env(safe-area-inset-bottom))}
+  #state{font-size:13px;min-width:0;flex:1;line-height:1.35}
+  #save{padding:11px 16px;font-size:14px;flex:none}
+  /* Login */
+  .lcard{padding:28px 20px 22px;border-radius:20px}
+  .lico{width:56px;height:56px;font-size:26px;border-radius:18px}
+  .lcard h2{font-size:20px}
+}
+@media(max-width:380px){
+  .brand i{width:32px;height:32px}
+  .top .btn{padding:7px 10px;font-size:12.5px}
+  #state{font-size:12px}
+  #save{padding:10px 12px;font-size:13px}
+}
+@media(max-height:480px) and (orientation:landscape){
+  .center{align-items:start}
+  #tabs{top:48px}.top{height:48px}
+  .savebar{padding:6px 10px}
+}
+/* ឧបករណ៍ប៉ះ: បិទ hover effect ដែលជាប់ */
+@media(hover:none){
+  .top .btn:hover{transform:none}
+  #tabs button:hover{background:transparent}
+  #tabs button.on:hover{background:var(--blue-soft)}
+}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+
+<div class="center" id="msg"><div id="boot"><div class="spin"></div><span>កំពុងពិនិត្យសិទ្ធិ...</span></div></div>
+
+<div class="center" id="login" hidden>
+  <form class="card lcard" id="loginForm" autocomplete="on">
+    <div class="lico">🔐</div>
+    <h2>ចូលអ្នកគ្រប់គ្រង</h2>
+    <p class="sub">បញ្ចូលពាក្យសម្ងាត់អ្នកគ្រប់គ្រង</p>
+    <input type="text" name="username" value="admin" autocomplete="username" hidden aria-hidden="true" tabindex="-1">
+    <div class="pwbox">
+      <input type="password" id="pw" name="password" placeholder="ពាក្យសម្ងាត់" autocomplete="current-password" required>
+      <button type="button" class="eye" id="eye" aria-label="បង្ហាញ/លាក់ពាក្យសម្ងាត់">👁</button>
+    </div>
+    <label class="rem"><input type="checkbox" id="remember" checked> ចងចាំខ្ញុំ (៣០ ថ្ងៃ លើឧបករណ៍នេះ)</label>
+    <p class="err" id="loginErr" role="alert"></p>
+    <button class="btn lbtn" id="loginBtn" type="submit"><span id="loginTxt">ចូល</span></button>
+    <p class="lnote" id="lnote" hidden></p>
+  </form>
+</div>
+
+<div id="app" hidden>
+  <div class="top"><div class="brand"><i>⚙️</i><span>គ្រប់គ្រងគេហទំព័រ</span></div><span style="display:flex;gap:8px"><button class="btn ghost sm" id="logout" hidden>ចាកចេញ</button><a class="btn ghost sm" href="<?= baseUrl ?>" target="_top">មើលគេហទំព័រ ↗</a></span></div>
+  <div class="layout"><nav id="tabs"></nav><main id="panel"></main></div>
+  <div class="savebar"><span id="state">គ្មានការកែប្រែ</span><button class="btn" id="save">💾 រក្សាទុកទាំងអស់</button></div>
+</div>
+
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const el=(t,c,x)=>{const e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e;};
+const run=(fn,...a)=>new Promise((ok,no)=>google.script.run.withSuccessHandler(ok).withFailureHandler(e=>no(new Error((e&&e.message)||String(e))))[fn](...a));
+
+const store=(function(){
+  let ok=false;
+  try{ localStorage.setItem('_t','1'); ok=localStorage.getItem('_t')==='1'; localStorage.removeItem('_t'); }catch(e){ ok=false; }
+  const mem={};
+  return {
+    ok,
+    get(k){ if(ok){ try{ return localStorage.getItem(k); }catch(e){} } return mem[k]||null; },
+    set(k,v){ mem[k]=v; if(ok){ try{ localStorage.setItem(k,v); }catch(e){} } },
+    del(k){ delete mem[k]; if(ok){ try{ localStorage.removeItem(k); }catch(e){} } }
+  };
+})();
+// ជំនួយ៖ បើ browser ទប់ស្កាត់ localStorage (iframe របស់ Apps Script) → ទុក token ក្នុង #hash របស់ URL
+const urlTk={
+  get(){ return new Promise(res=>{ try{ google.script.url.getLocation(l=>res((l&&l.hash&&l.hash.indexOf('tk=')===0)?l.hash.slice(3):null)); }catch(e){ res(null); } }); },
+  set(t){ try{ google.script.history.replace(null,null,'tk='+t); }catch(e){} },
+  del(){ try{ google.script.history.replace(null,null,''); }catch(e){} }
+};
+const saveTk=t=>{ store.set('adminTk',t); if(!store.ok) urlTk.set(t); };
+const clearTk=()=>{ store.del('adminTk'); urlTk.del(); };
+let data={}, pw='', notify='', isOwner=false, isDirty=false;
+const T='text',A='area',IMG='img',N='num',D='date',U='url';
+const today=new Date().toISOString().slice(0,10);
+const ICON={l:'Emoji (១ តួ)',t:T,k:'icon'};
+
+const SECTIONS=[
+ {id:'general',icon:'🏫',title:'ព័ត៌មានទូទៅ',hint:'ឈ្មោះសាលា ទំនាក់ទំនង និងម៉ោងធ្វើការ។',fields:[
+  {k:'name',l:'ឈ្មោះសាលា (ខ្មែរ)',t:T},{k:'nameZh',l:'ឈ្មោះសាលា (中文)',t:T},{k:'nameEn',l:'ឈ្មោះសាលា (English)',t:T},{k:'motto',l:'ពាក្យស្លោក',t:T},
+  {k:'address',l:'អាសយដ្ឋាន',t:T},{k:'phone',l:'លេខទូរស័ព្ទ',t:T},{k:'email',l:'អ៊ីមែល',t:T},
+  {k:'facebook',l:'តំណ Facebook',t:U,h:'ត្រូវចាប់ផ្តើមដោយ https://'},
+  {k:'mapUrl',l:'តំណផែនទី (ចុចបើក Google Maps)',t:U,h:'ត្រូវចាប់ផ្តើមដោយ https://'},
+  {k:'mapEmbed',l:'ផែនទីបង្ហាញក្នុងទំព័រ',t:U,h:'Google Maps → Share → Embed a map → ចម្លងតែអ្វីដែលនៅក្នុង src="..." (https://...)'},
+  {k:'portalUrl',l:'តំណប្រព័ន្ធសាលា (ប៊ូតុង «ចូលប្រព័ន្ធ»)',t:U,h:'ទុកទទេ = លាក់ប៊ូតុង'},
+  {k:'hours',l:'ម៉ោងធ្វើការ',t:'list',item:[{k:'day',l:'ថ្ងៃ',t:T},{k:'time',l:'ម៉ោង',t:T}]}]},
+ {id:'about',icon:'📖',title:'អំពីសាលា & ស្ថិតិ',hint:'អត្ថបទអំពីសាលា ប្រអប់ព័ត៌មានសង្ខេប និងលេខស្ថិតិ។',fields:[
+  {k:'about',l:'អំពីសាលា',t:A},
+  {k:'facts',l:'ប្រអប់ព័ត៌មានសង្ខេប (ក្បែរអំពីសាលា)',t:'list',item:[{k:'label',l:'ចំណងជើង',t:T},{k:'value',l:'តម្លៃ',t:T}]},
+  {k:'stats',l:'លេខស្ថិតិ (លេខរត់ឡើង)',t:'list',item:[{k:'value',l:'លេខ',t:N},{k:'suffix',l:'ចុងលេខ (ឧ. +)',t:T},{k:'label',l:'ឈ្មោះ',t:T}]}]},
+ {id:'principal',icon:'👤',title:'សារពីនាយកសាលា',hint:'ទុកសារទទេ = លាក់ផ្នែកនេះ។',fields:[
+  {k:'principal',t:'obj',fields:[{k:'name',l:'ឈ្មោះនាយកសាលា',t:T},{k:'role',l:'តួនាទី',t:T},{k:'photo',l:'រូបថត',t:IMG},{k:'message',l:'សារ',t:A}]}]},
+ {id:'vision',icon:'🎯',title:'ចក្ខុវិស័យ & តម្លៃ',hint:'',fields:[
+  {k:'vision',l:'ចក្ខុវិស័យ',t:A},{k:'mission',l:'បេសកកម្ម',t:A},
+  {k:'values',l:'តម្លៃស្នូល',t:'list',item:[ICON,{k:'title',l:'ចំណងជើង',t:T},{k:'desc',l:'ពិពណ៌នា',t:A}]}]},
+ {id:'programs',icon:'📚',title:'កម្មវិធីសិក្សា',hint:'ក៏ជាបញ្ជីជម្រើសក្នុងទម្រង់ចុះឈ្មោះដែរ។',fields:[
+  {k:'programs',l:'កម្រិតសិក្សា',t:'list',item:[ICON,{k:'title',l:'ឈ្មោះកម្រិត',t:T},{k:'desc',l:'ពិពណ៌នា',t:A}]}]},
+ {id:'facilities',icon:'🏗️',title:'បរិក្ខារ',hint:'លុបបរិក្ខារណាដែលសាលាមិនមាន។',fields:[
+  {k:'facilities',l:'បរិក្ខារ និងសេវា',t:'list',item:[ICON,{k:'title',l:'ឈ្មោះ',t:T},{k:'desc',l:'ពិពណ៌នា',t:A}]}]},
+ {id:'gallery',icon:'🖼️',title:'វិចិត្រសាលរូបភាព',hint:'ដាក់រូបភាពពិត បើគ្មានរូប នឹងបង្ហាញ emoji ជំនួស។',fields:[
+  {k:'gallery',l:'រូបភាព (ល្អបំផុត ៦ រូប)',t:'list',item:[{k:'caption',l:'ចំណងជើងរូប',t:T},{k:'emoji',l:'Emoji (ប្រើពេលគ្មានរូប)',t:T},{k:'img',l:'រូបភាព',t:IMG}]}]},
+ {id:'admission',icon:'📝',title:'ការចុះឈ្មោះ',hint:'',fields:[
+  {k:'admission',t:'obj',fields:[{k:'note',l:'ចំណាំខាងលើ',t:A},
+   {k:'steps',l:'ជំហានចុះឈ្មោះ',t:'list',item:[{k:'title',l:'ចំណងជើង',t:T},{k:'desc',l:'ពិពណ៌នា',t:T}]},
+   {k:'docs',l:'ឯកសារត្រូវការ',t:'strs'}]}]},
+ {id:'news',icon:'📰',title:'ព័ត៌មាន & ព្រឹត្តិការណ៍',hint:'ធាតុថ្មីបង្ហាញលើគេ។ ព័ត៌មានទី ១ នឹងបង្ហាញក្នុងកាតនៅ Hero។',fields:[
+  {k:'news',l:'ព័ត៌មាន',t:'list',top:1,item:[{k:'date',l:'កាលបរិច្ឆេទ',t:D},{k:'title',l:'ចំណងជើង',t:T},{k:'body',l:'ខ្លឹមសារ',t:A}]},
+  {k:'events',l:'ព្រឹត្តិការណ៍ខាងមុខ',t:'list',top:1,item:[{k:'date',l:'កាលបរិច្ឆេទ',t:D},{k:'title',l:'ឈ្មោះព្រឹត្តិការណ៍',t:T}]}]},
+ {id:'staff',icon:'🧑‍🏫',title:'ក្រុមការងារ',hint:'',fields:[
+  {k:'staff',l:'ថ្នាក់ដឹកនាំ និងបុគ្គលិក',t:'list',item:[{k:'name',l:'ឈ្មោះ',t:T},{k:'role',l:'តួនាទី',t:T}]}]},
+ {id:'proof',icon:'🏆',title:'សមិទ្ធផល & មតិ',hint:'ទុកទទេ = លាក់ផ្នែកនោះ។ សូមបញ្ចូលតែទិន្នន័យពិត។',fields:[
+  {k:'achievements',l:'សមិទ្ធផល',t:'list',item:[ICON,{k:'title',l:'ចំណងជើង',t:T},{k:'desc',l:'ពិពណ៌នា',t:A}]},
+  {k:'testimonials',l:'មតិអាណាព្យាបាល',t:'list',item:[{k:'name',l:'ឈ្មោះ',t:T},{k:'text',l:'មតិ',t:A}]}]},
+ {id:'faq',icon:'❓',title:'សំណួរញឹកញាប់',hint:'',fields:[
+  {k:'faq',l:'សំណួរ និងចម្លើយ',t:'list',item:[{k:'q',l:'សំណួរ',t:T},{k:'a',l:'ចម្លើយ',t:A}]}]},
+ {id:'security',icon:'🔐',title:'សុវត្ថិភាព & សារ',hint:'',custom:true}
+];
+
+/* ---------- ធាតុទម្រង់ ---------- */
+function dirty(){ isDirty=true; const s=$('state'); s.className='dirty'; s.textContent='● មានការកែប្រែមិនទាន់រក្សាទុក'; }
+function btn(txt,fn,cls){ const b=el('button','btn ghost sm'+(cls?' '+cls:''),txt); b.type='button'; b.onclick=fn; return b; }
+
+function fieldEl(obj,f){
+  if(f.t==='list') return listEl(obj,f);
+  if(f.t==='strs') return strsEl(obj,f);
+  if(f.t==='img') return imgEl(obj,f);
+  if(f.t==='obj'){ if(!obj[f.k]||typeof obj[f.k]!=='object') obj[f.k]={}; const g=el('div','grp'); f.fields.forEach(x=>g.appendChild(fieldEl(obj[f.k],x))); return g; }
+  const w=el('label','f'); w.appendChild(el('span','lb',f.l));
+  const i=f.t===A?el('textarea'):el('input');
+  if(f.t===A) i.rows=4; else i.type=f.t===N?'number':f.t===D?'date':'text';
+  i.value=obj[f.k]==null?'':obj[f.k];
+  i.oninput=()=>{ obj[f.k]=f.t===N?(i.value===''?'':Number(i.value)):i.value; dirty(); };
+  w.appendChild(i); if(f.h) w.appendChild(el('small',null,f.h));
+  return w;
+}
+
+function listEl(obj,f){
+  if(!Array.isArray(obj[f.k])) obj[f.k]=[];
+  const arr=obj[f.k], box=el('div','list'), body=el('div');
+  box.append(el('div','lh',f.l),body);
+  function mv(i,d){ const j=i+d; if(j<0||j>=arr.length) return; const t=arr[i]; arr[i]=arr[j]; arr[j]=t; draw(); dirty(); }
+  function draw(){
+    body.textContent='';
+    if(!arr.length) body.appendChild(el('small',null,'មិនទាន់មានធាតុ។ ចុច «+ បន្ថែម»។'));
+    arr.forEach((it,i)=>{
+      const row=el('div','row'), h=el('div','rh');
+      h.append(el('b',null,'#'+(i+1)),btn('↑',()=>mv(i,-1)),btn('↓',()=>mv(i,1)),btn('លុប',()=>{ if(confirm('លុបធាតុនេះ?')){ arr.splice(i,1); draw(); dirty(); } },'del'));
+      row.appendChild(h); f.item.forEach(x=>row.appendChild(fieldEl(it,x))); body.appendChild(row);
+    });
+  }
+  draw();
+  box.appendChild(btn('+ បន្ថែម',()=>{ const n={}; f.item.forEach(x=>{ if(x.t===D) n[x.k]=today; }); if(f.top) arr.unshift(n); else arr.push(n); draw(); dirty(); }));
+  return box;
+}
+
+function strsEl(obj,f){
+  if(!Array.isArray(obj[f.k])) obj[f.k]=[];
+  const arr=obj[f.k], box=el('div','list'), body=el('div');
+  box.append(el('div','lh',f.l),body);
+  function draw(){
+    body.textContent='';
+    arr.forEach((v,i)=>{ const r=el('div','sr'), inp=el('input'); inp.value=v; inp.oninput=()=>{ arr[i]=inp.value; dirty(); }; r.append(inp,btn('លុប',()=>{ arr.splice(i,1); draw(); dirty(); },'del')); body.appendChild(r); });
+  }
+  draw(); box.appendChild(btn('+ បន្ថែម',()=>{ arr.push(''); draw(); dirty(); }));
+  return box;
+}
+
+function shrink(file){
+  return new Promise((ok,no)=>{
+    const r=new FileReader();
+    r.onerror=()=>no(new Error('អានឯកសារមិនបាន'));
+    r.onload=()=>{ const im=new Image(); im.onerror=()=>no(new Error('ឯកសារមិនមែនជារូបភាព'));
+      im.onload=()=>{ const s=Math.min(1,1400/Math.max(im.width,im.height)), c=document.createElement('canvas'); c.width=Math.round(im.width*s); c.height=Math.round(im.height*s);
+        const g=c.getContext('2d'); g.fillStyle='#fff'; g.fillRect(0,0,c.width,c.height); g.drawImage(im,0,0,c.width,c.height); ok(c.toDataURL('image/jpeg',.85)); };
+      im.src=r.result; };
+    r.readAsDataURL(file);
+  });
+}
+
+function imgEl(obj,f){
+  const w=el('div','f img'); w.appendChild(el('span','lb',f.l));
+  const prev=el('div','prev'), im=el('img'); prev.appendChild(im);
+  const url=el('input'); url.placeholder='https://... ឬចុច «ផ្ទុករូបភាព»'; url.value=obj[f.k]||'';
+  const file=el('input'); file.type='file'; file.accept='image/*'; file.hidden=true;
+  const st=el('small');
+  function pv(){ im.src=obj[f.k]||''; prev.hidden=!obj[f.k]; }
+  pv();
+  url.oninput=()=>{ obj[f.k]=url.value.trim(); pv(); dirty(); };
+  file.onchange=async()=>{
+    const fl=file.files[0]; if(!fl) return; st.textContent='កំពុងផ្ទុក...';
+    try{ const du=await shrink(fl); const u=await run('adminUploadImage',du,pw); obj[f.k]=u; url.value=u; pv(); dirty(); st.textContent='ផ្ទុករួច ✓ (សូមចុចរក្សាទុកទាំងអស់)'; }
+    catch(e){ st.textContent='មានកំហុស៖ '+e.message; }
+    file.value='';
+  };
+  const ctl=el('div','ctl'); ctl.append(btn('📷 ផ្ទុករូបភាព',()=>file.click()),btn('លុបរូប',()=>{ obj[f.k]=''; url.value=''; pv(); dirty(); },'del'));
+  w.append(prev,url,ctl,file,st);
+  return w;
+}
+
+/* ---------- ផ្ទាំង ---------- */
+function securityPanel(p){
+  const g=el('div','grp');
+  const l1=el('label','f'); l1.appendChild(el('span','lb','អ៊ីមែលទទួលសារពីទម្រង់ចុះឈ្មោះ'));
+  const em=el('input'); em.type='email'; em.value=notify; l1.append(em,el('small',null,'ទុកទទេ = ផ្ញើទៅអ៊ីមែលរបស់ម្ចាស់គម្រោង'));
+  const l2=el('label','f'); l2.appendChild(el('span','lb','ពាក្យសម្ងាត់អ្នកគ្រប់គ្រង (សម្រាប់បុគ្គលិកផ្សេង)'));
+  const pwd=el('input'); pwd.type='password'; pwd.placeholder='ពាក្យសម្ងាត់ថ្មី (យ៉ាងតិច ៦ តួ)'; pwd.autocomplete='new-password';
+  l2.append(pwd,el('small',null,isOwner?'ម្ចាស់គម្រោងចូលបានដោយមិនចាំបាច់ប្រើពាក្យសម្ងាត់។ ទុកទទេ = មិនប្តូរ។':'មានតែម្ចាស់គម្រោងប៉ុណ្ណោះដែលប្តូរពាក្យសម្ងាត់បាន។'));
+  if(!isOwner) pwd.disabled=true;
+  const msg=el('small'), save=el('button','btn','រក្សាទុកការកំណត់'); save.type='button';
+  save.onclick=async()=>{ save.disabled=true; msg.className=''; msg.textContent='កំពុងរក្សាទុក...';
+    try{ await run('adminSetSecurity',{notifyEmail:em.value,password:pwd.value},pw); notify=em.value.trim(); pwd.value=''; msg.textContent='រក្សាទុករួច ✓'; }
+    catch(e){ msg.className='err'; msg.textContent=e.message; } save.disabled=false; };
+  g.append(l1,l2,save,msg); p.appendChild(g);
+
+  const d=el('div','grp'); d.append(el('div','lh','ត្រឡប់ទៅលំនាំដើម'),el('small',null,'លុបការកែប្រែទាំងអស់ ហើយប្រើអត្ថបទដើមក្នុងកូដវិញ។'));
+  const r=el('button','btn ghost del','ត្រឡប់ទៅលំនាំដើមទាំងអស់'); r.type='button'; r.style.marginTop='10px';
+  r.onclick=async()=>{ if(!confirm('លុបការកែប្រែទាំងអស់មែនទេ?')) return; try{ await run('adminReset',pw); const x=await run('adminLoad',pw); data=x.data; isDirty=false; $('state').className='ok'; $('state').textContent='បានត្រឡប់ទៅលំនាំដើម'; openTab('general'); }catch(e){ alert(e.message); } };
+  d.appendChild(r); p.appendChild(d);
+}
+
+function openTab(id){
+  const s=SECTIONS.find(x=>x.id===id); if(!s) return;
+  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.id===id));
+  const p=$('panel'); p.textContent='';
+  const hd=el('div','ph'), tx=el('div'); tx.append(el('h2',null,s.title)); if(s.hint) tx.append(el('p','hint',s.hint));
+  hd.append(el('div','pi',s.icon),tx); p.append(hd);
+  const box=el('div','sec'); p.append(box);
+  if(s.custom) securityPanel(box); else s.fields.forEach(f=>box.appendChild(fieldEl(data,f)));
+  window.scrollTo({top:0});
+}
+
+function enterApp(){
+  $('msg').hidden=true; $('login').hidden=true; $('app').hidden=false; $('logout').hidden=isOwner;
+  const t=$('tabs'); t.textContent='';
+  SECTIONS.forEach(s=>{ const b=el('button'); b.append(el('span','ti',s.icon),el('span',null,s.title)); b.dataset.id=s.id; b.onclick=()=>openTab(s.id); t.appendChild(b); });
+  openTab('general');
+}
+
+async function load(p){
+  const r=await run('adminLoad',p);
+  pw=p; data=r.data||{}; notify=r.notifyEmail||''; isOwner=!!r.owner; enterApp();
+}
+
+$('save').onclick=async()=>{
+  const b=$('save'), s=$('state'); b.disabled=true; s.className=''; s.textContent='កំពុងរក្សាទុក...';
+  try{ await run('adminSave',data,pw); isDirty=false; s.className='ok'; s.textContent='✓ បានរក្សាទុក — Refresh គេហទំព័រដើម្បីមើល'; }
+  catch(e){ s.className='err'; s.textContent='រក្សាទុកមិនបាន៖ '+e.message; }
+  b.disabled=false;
+};
+$('eye').onclick=()=>{ const i=$('pw'), show=i.type==='password'; i.type=show?'text':'password'; $('eye').textContent=show?'🙈':'👁'; i.focus(); };
+function busy(on,txt){
+  const b=$('loginBtn'); b.disabled=on; $('pw').disabled=on;
+  b.innerHTML=''; if(on) b.appendChild(el('span','spin')); b.appendChild(el('span',null,on?txt:'ចូល'));
+}
+$('loginForm').onsubmit=async e=>{
+  e.preventDefault(); $('loginErr').textContent='';
+  const p=$('pw').value; if(!p) return;
+  busy(true,'កំពុងផ្ទៀងផ្ទាត់...');
+  try{
+    const r=await run('adminLogin',p,$('remember').checked);
+    if(r&&r.token) saveTk(r.token); else clearTk();   // រក្សា token មុន ទោះ load យឺតក៏ដោយ
+    busy(true,'កំពុងផ្ទុកទិន្នន័យ...');
+    await load(p);
+  }catch(err){
+    $('loginErr').textContent=err.message; busy(false);
+    const c=$('loginForm'); c.classList.remove('shake'); void c.offsetWidth; c.classList.add('shake');
+    $('pw').select();
+  }
+};
+$('logout').onclick=async()=>{ try{ await run('adminLogout',pw); }catch(e){} clearTk(); isDirty=false; location.reload(); };
+window.addEventListener('beforeunload',e=>{ if(isDirty){ e.preventDefault(); e.returnValue=''; } });
+
+(async function(){
+  try{
+    const s=await run('adminStatus');
+    if(s.owner) await load('');
+    else if(s.hasPw){
+      const tk=store.get('adminTk')||await urlTk.get();
+      if(tk){
+        try{ await load('tk:'+tk); return; }
+        catch(e){ clearTk(); $('loginErr').textContent='ការចងចាំផុតកំណត់ សូមចូលម្តងទៀត'; }
+      }
+      $('msg').hidden=true; $('login').hidden=false;
+      if(!store.ok){ const n=$('lnote'); n.hidden=false; n.textContent='ℹ️ Browser នេះទប់ស្កាត់ការរក្សាទុក — ការចងចាំនឹងប្រើ URL ជំនួស។ សូមបន្ថែមទំព័រនេះក្នុង Bookmark បន្ទាប់ពីចូល។'; }
+      setTimeout(()=>$('pw').focus(),50);
+    }
+    else $('msg').innerHTML='<div class="card" style="max-width:420px"><h2 style="margin-top:0">🔒 មិនទាន់មានសិទ្ធិ</h2><p>សូមបើកទំព័រនេះដោយគណនី Google ដែលជាម្ចាស់គម្រោង Apps Script។ បើនៅតែមិនបាន សូមមើលការណែនាំ «setAdminPasswordFromEditor» ក្នុង Code.gs។</p></div>';
+  }catch(e){ $('msg').textContent='មានបញ្ហា៖ '+e.message; }
+})();
+})();
+</script>
+</body>
+</html>
