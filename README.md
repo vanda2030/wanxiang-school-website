@@ -9,15 +9,13 @@
 ```
 .
 ├── index.html            # ទំព័រគេហទំព័រ (រចនាបថ + កូដបង្ហាញ)
-├── data/site.js          # ✏️ មាតិកាទាំងអស់ (ព័ត៌មានសាលា កម្មវិធី ព័ត៌មាន ព្រឹត្តិការណ៍ ។ល។)
+├── site.js               # ✏️ មាតិកាទាំងអស់ (ព័ត៌មានសាលា កម្មវិធី ព័ត៌មាន ព្រឹត្តិការណ៍ ។ល។)
 ├── config.js             # ✏️ ការកំណត់ទម្រង់ចុះឈ្មោះ (FORM_ENDPOINT)
 ├── .nojekyll
-├── docs/CHANGELOG.md
-└── legacy-apps-script/   # កូដ Apps Script ចាស់ (រក្សាទុកជាឯកសារយោង · មិនប្រើលើ GitHub Pages)
 ```
 
 ## របៀបកែមាតិកា
-1. បើក `data/site.js` នៅក្នុង GitHub → ចុចរូបខ្មៅដៃ ✏️
+1. បើក `site.js` នៅក្នុង GitHub → ចុចរូបខ្មៅដៃ ✏️
 2. កែអត្ថបទ លេខទូរស័ព្ទ អាសយដ្ឋាន ព័ត៌មាន (`news`) ព្រឹត្តិការណ៍ (`events`) ។ល។
 3. ចុច **Commit changes** រង់ចាំ ១–២ នាទី គេហទំព័រនឹងប្តូរ
 
@@ -35,7 +33,7 @@ GitHub Pages គ្មានម៉ាស៊ីនមេ ដូច្នេះត
    window.SITE_CONFIG = { FORM_ENDPOINT: 'https://formspree.io/f/abcdwxyz' };
    ```
 
-បើមិនទាន់កំណត់៖ ប្រសិនបើ `data/site.js` មាន `email` ទម្រង់នឹងបើកកម្មវិធីអ៊ីមែល បើមិនមានទេ នឹងបង្ហាញលេខទូរស័ព្ទសាលា។
+បើមិនទាន់កំណត់៖ ប្រសិនបើ `site.js` មាន `email` ទម្រង់នឹងបើកកម្មវិធីអ៊ីមែល បើមិនមានទេ នឹងបង្ហាញលេខទូរស័ព្ទសាលា។
 
 ## បើក GitHub Pages
 Settings → Pages → **Deploy from a branch** → `main` → `/ (root)` → Save
@@ -43,7 +41,7 @@ Settings → Pages → **Deploy from a branch** → `main` → `/ (root)` → Sa
 ## ការផ្លាស់ប្តូរពី Apps Script
 | មុន (Apps Script) | ឥឡូវ (Static) |
 |---|---|
-| ផ្ទាំងគ្រប់គ្រង `?admin=1` | កែ `data/site.js` ក្នុង GitHub |
+| ផ្ទាំងគ្រប់គ្រង `?admin=1` | កែ `site.js` ក្នុង GitHub |
 | ផ្ទុករូបទៅ Google Drive | ដាក់រូបក្នុង repo ឬប្រើតំណ Drive |
 | ទម្រង់ផ្ញើអ៊ីមែលតាម `MailApp` | Formspree (`config.js`) |
 | តំណ `script.google.com/...` + របារព្រមាន Google | តំណ `github.io` គ្មានរបារព្រមាន |
