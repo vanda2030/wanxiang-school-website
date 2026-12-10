@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>万祥中文学校 · Wan Xiang Chinese School</title>
+<link rel="icon" id="favicon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%232748D6%27/%3E%3Ctext x=%2732%27 y=%2745%27 font-size=%2740%27 text-anchor=%27middle%27 fill=%27white%27 font-family=%27sans-serif%27%3E%E1%9E%9F%3C/text%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -481,7 +482,7 @@ function fmtDate(s){ const p=parseDate(s); return p?`${toKm(p.d)} ${KM_MONTHS[p.
 function render(data){
   const s=data.school;
   document.title=s.name;
-  $('brandName').textContent=s.name; if(s.logo){ const im=document.createElement('img'); im.src=s.logo; im.alt=s.name; im.onerror=()=>{ $('crest').classList.remove('logo'); $('crest').textContent=Array.from(s.name)[0]||'ស'; }; $('crest').classList.add('logo'); $('crest').textContent=''; $('crest').appendChild(im); } else { $('crest').textContent=Array.from(s.name)[0]||'ស'; }
+  $('brandName').textContent=s.name; if(s.logo){ const fv=$('favicon'); fv.type='image/png'; fv.href=s.logo; const ap=document.querySelector('link[rel=apple-touch-icon]')||document.head.appendChild(Object.assign(document.createElement('link'),{rel:'apple-touch-icon'})); ap.href=s.logo; } if(s.logo){ const im=document.createElement('img'); im.src=s.logo; im.alt=s.name; im.onerror=()=>{ $('crest').classList.remove('logo'); $('crest').textContent=Array.from(s.name)[0]||'ស'; }; $('crest').classList.add('logo'); $('crest').textContent=''; $('crest').appendChild(im); } else { $('crest').textContent=Array.from(s.name)[0]||'ស'; }
   $('hName').textContent=s.name; $('hMotto').textContent=s.motto; $('hZh').textContent=s.nameZh||''; if(s.nameZh) $('hMark').textContent=Array.from(s.nameZh).slice(0,2).join(''); $('hEn').textContent=s.nameEn||''; $('hNames').style.display=(s.nameZh||s.nameEn)?'':'none';
   $('aboutText').textContent=s.about;
 
