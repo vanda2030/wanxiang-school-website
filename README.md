@@ -60,3 +60,7 @@ Settings → Pages → **Deploy from a branch** → `main` → `/ (root)` → Sa
 - លេខទូរស័ព្ទក្នុង `site.js` ត្រូវប្តូរពី `0XX XXX XXX` ទៅលេខពិត
 - លើកុំព្យូទ័រ ចុចលេខ/អ៊ីមែលនឹង copy · លើទូរស័ព្ទនឹងហៅ/ផ្ញើអ៊ីមែលធម្មតា
 - Telegram លើកុំព្យូទ័របើក Telegram Web · លើទូរស័ព្ទបើកកម្មវិធី
+
+## Icon លើ tab (favicon)
+ឯកសារ `icon-32.png`, `icon-192.png`, `icon-512.png`, `favicon.png`, `apple-touch-icon.png` ត្រូវនៅ root នៃ repo។
+Apps Script (`Code.gs` → `WEB_FAVICON_URL_`) ប្រើ `icon-192.png` ដូចគ្នា។
